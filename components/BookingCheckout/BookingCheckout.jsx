@@ -21,7 +21,7 @@ const fields = [
     ["qualification", "Educational Qualification", "text"],
     ["occupation", "Occupation", "text"],
     ["insurance_status", "Do you have any insurance?", "select"],
-    ["height", "Height (feet)", "number"],
+    ["height", "Height (cm)", "number"],
     ["weight", "Weight (kg)", "number"]
 ];
 const choices = { gender: ["Male", "Female", "Other"], insurance_status: ["Yes", "No"] };
@@ -249,8 +249,8 @@ export default function BookingCheckout({ open, clinic, department, doctor, slot
             setError("Please log in before booking your appointment.");
             return;
         }
-        if (hasPatient && !patient.patient_name?.trim()) {
-            setError("Please enter the patient’s name, or skip these fields to book for yourself.");
+        if (hasPatient && !selectedPatient && !savedPatient && (fields.some(([name]) => patient[name] == null || String(patient[name]).trim() === "") || !photo)) {
+            setError("Please complete all patient details and upload a profile picture, or leave all fields empty to book for yourself.");
             return;
         }
         inFlight.current = true;
@@ -379,7 +379,7 @@ export default function BookingCheckout({ open, clinic, department, doctor, slot
                         }}
                     >
                         <p className={styles.description}>
-                            If you are booking for yourself, please skip these fields and book your appointment. To book for someone else, fill in their patient details below.
+                            If you are booking for yourself, please skip these fields and book your appointment. To book for someone else, select an existing patient or complete all patient details below, including the profile picture.
                         </p>
                         <fieldset disabled={busy || Boolean(savedPatient)} className={styles.fields}>
                             <label className={styles.patientSelector}>
@@ -398,15 +398,15 @@ export default function BookingCheckout({ open, clinic, department, doctor, slot
                             <label className={styles.upload}>
                                 Upload Profile Picture
                                 {preview && <Photo src={preview} alt="Patient profile preview" className={styles.avatar} />}
-                                <input key={selectedPatient?.id || "new"} type="file" accept="image/jpeg,image/png" onChange={choosePhoto} />
+                                <input key={selectedPatient?.id || "new"} type="file" accept="image/jpeg,image/png" required={hasPatient && !photo} onChange={choosePhoto} />
                                 <span className={styles.hint}>JPG or PNG, up to 5 MB</span>
                             </label>
                             {fields.map(([name, label, type]) => (
                                 <label key={name}>
                                     {label}
                                     {type === "select" ? (
-                                        <select name={name} value={patient[name] || ""} onChange={(event) => setPatient({ ...patient, [name]: event.target.value })}>
-                                            <option value="">Select (optional)</option>
+                                        <select name={name} required={hasPatient} value={patient[name] || ""} onChange={(event) => setPatient({ ...patient, [name]: event.target.value })}>
+                                            <option value="">Select</option>
                                             {choices[name].map((choice) => (
                                                 <option key={choice} value={choice}>
                                                     {choice}
@@ -414,10 +414,11 @@ export default function BookingCheckout({ open, clinic, department, doctor, slot
                                             ))}
                                         </select>
                                     ) : type === "textarea" ? (
-                                        <textarea name={name} rows={3} value={patient[name] || ""} onChange={(event) => setPatient({ ...patient, [name]: event.target.value })} />
+                                        <textarea name={name} required={hasPatient} rows={3} value={patient[name] || ""} onChange={(event) => setPatient({ ...patient, [name]: event.target.value })} />
                                     ) : (
                                         <input
                                             name={name}
+                                            required={hasPatient}
                                             type={type}
                                             value={patient[name] ?? ""}
                                             min={type === "number" ? 0 : undefined}
@@ -434,7 +435,7 @@ export default function BookingCheckout({ open, clinic, department, doctor, slot
                         </fieldset>
                         {stage === "patient" && savedPatient && <p className={styles.hint}>Patient details saved. You can retry booking without adding the patient again.</p>}
                         <div className={styles.actions}>
-                            {paymentMethod === "online" && pendingPayment && <p className={styles.hint}>Payment response saved{pendingPayment.response.razorpay_payment_id ? ` (${pendingPayment.response.razorpay_payment_id})` : ""}. Amount: {currency(pendingPayment.amount)}. Complete the optional patient details and book your appointment.</p>}
+                            {paymentMethod === "online" && pendingPayment && <p className={styles.hint}>Payment response saved{pendingPayment.response.razorpay_payment_id ? ` (${pendingPayment.response.razorpay_payment_id})` : ""}. Amount: {currency(pendingPayment.amount)}. Complete all patient details for someone else, or leave them empty to book for yourself.</p>}
                             <button type="submit" className={styles.primary} disabled={busy}>
                                 {busy ? "Please wait…" : "Book Appointment"}
                             </button>
