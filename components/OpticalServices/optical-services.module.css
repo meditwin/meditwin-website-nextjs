@@ -1,0 +1,71 @@
+.section {
+  padding: 80px 24px;
+  background: #fff;
+  color: #171717;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+.container { max-width: 1152px; margin: 0 auto; }
+.heading { margin: 0 0 20px; font-size: clamp(28px, 2.8vw, 40px); font-weight: 400; line-height: 1.2; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 36px;
+  margin-bottom: 36px;
+  border-bottom: 2px solid #d0d0d0;
+}
+
+.tab {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 50px;
+  background: #464646;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.activeTab { background: linear-gradient(180deg, #ed00e9 0%, #8511b4 55%, #003eaa 100%); }
+.tab:focus-visible, .learnMore:focus-visible, .panel:focus-visible { outline: 2px solid #003eaa; outline-offset: 4px; }
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 38px;
+}
+
+.panel[hidden] { display: none; }
+.photo { position: relative; aspect-ratio: 660 / 424; overflow: hidden; border-radius: 16px; }
+.image { object-fit: cover; object-position: center; }
+.content h3 { margin: 0 0 18px; font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; line-height: 1.25; }
+.content p { margin: 0 0 18px; font-size: 14px; line-height: 1.5; }
+.benefits { display: grid; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; }
+.benefits li { display: flex; align-items: flex-start; gap: 7px; }
+.benefits svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; }
+
+.learnMore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 50px;
+  background: linear-gradient(180deg, #ed00e9 0%, #a538fa 52%, #298bff 100%);
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.learnMore:hover { color: #fff; filter: brightness(1.1); }
+
+@media (max-width: 767.98px) {
+  .section { padding-block: 48px; }
+  .tabs { gap: 10px; padding-bottom: 24px; margin-bottom: 28px; }
+  .tab { padding: 10px 16px; font-size: 13px; }
+  .panel { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}

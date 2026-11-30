@@ -46,6 +46,36 @@
   line-height: 1.5;
 }
 .medi-banner-actions { gap: 16px; }
+.medi-banner-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 44px auto 0;
+}
+.medi-banner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 16px 18px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 20px;
+  background: rgb(18 18 18 / 35%);
+  backdrop-filter: blur(5px);
+}
+.medi-banner-card-icon { width: 32px; height: 32px; margin-bottom: 22px; }
+.medi-banner-card h2 { margin: 0 0 12px; color: #fff; font-size: 18px; font-weight: 400; line-height: 1.3; }
+.medi-banner-card p { margin: 0 0 12px; color: #fff; font-size: 13px; line-height: 1.5; }
+.medi-banner-card-link { margin-top: auto; color: #299bff; font-size: 13px; text-decoration: none; }
+.medi-banner-card-link:hover { color: #7ac1ff; }
+@media (max-width: 767.98px) {
+  .medi-banner-cards { gap: 12px; }
+  .medi-banner-card { padding: 18px 10px; border-radius: 16px; }
+  .medi-banner-card h2 { font-size: 15px; }
+  .medi-banner-card p, .medi-banner-card-link { font-size: 12px; }
+}
+@media (max-width: 575.98px) {
+  .medi-banner-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
+}
 .medi-banner .medi-banner-appointment,
 .medi-banner .medi-banner-story {
   display: inline-flex;
