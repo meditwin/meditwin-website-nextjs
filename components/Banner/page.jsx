@@ -1,10 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import { Poppins } from "next/font/google";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import bannerImage from "../../public/images/banner/banner3.webp";
 import "./banner.css";
+
+const bannerHeadingFont = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  display: "swap",
+});
 
 const bannerCards = [
   {
@@ -21,7 +28,7 @@ const bannerCards = [
   },
   {
     title: "Chakitsha",
-    description: "Discover our eye care and women's health services.",
+    description: "Checkout our new cafe.",
     href: "/chakitsha",
     icon: "M5 10h14a7 7 0 0 1-14 0zM8 21h8M12 17v4M9 3c-3 3 3 3 0 6M15 2c-3 3 3 3 0 6M19 11h2a2 2 0 0 1 0 4h-3",
   },
@@ -51,10 +58,10 @@ export default function Banner({ storyUrl }) {
       </div>
       <div className="medi-banner-overlay" aria-hidden="true" />
       <div className=  "container-xxl  medi-banner-content">
-        <h1 id="medi-banner-title" className="medi-banner-title">
-          Trusted Eye Care and Women’s
-          <br className="medi-banner-break" /> Health Care in Newtown 
-
+        <h1 id="medi-banner-title" className={`medi-banner-title ${bannerHeadingFont.className}`}>
+          <span className="medi-banner-title-line">Trusted</span>
+          <span className="medi-banner-title-line medi-banner-title-highlight">Eye Care &amp; Women’s Health Care</span>
+          <span className="medi-banner-title-line">in Newtown</span>
         </h1>
         <p className="medi-banner-description">
           Dr. Sayantan Ghosh (Eye Surgeon) and Dr. Arunima Haldar (Gynecologist) provide specialized medical care in Action Area I.<br />Visit our local New Town clinic for comprehensive eye care, women's health consultations, and clinical treatments.

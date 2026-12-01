@@ -38,6 +38,13 @@
   line-height: 1.12;
   letter-spacing: -0.8px;
 }
+.medi-banner-title-line {
+  display: block;
+}
+.medi-banner-title-highlight {
+  color: #008cff;
+  font-weight: 600;
+}
 .medi-banner-description {
   margin: 0 auto 26px;
   color: #fff;

@@ -7,7 +7,7 @@ import WhyChoose from "../components/WhyChoose/page";
 import Team from "../components/Team/page";
 import Testimonials from "../components/Testimonials/page";
 import AppointmentSteps from "../components/AppointmentSteps/page";
-import Insights from "../components/Insights/page";
+// import Insights from "../components/Insights/page";
 import HealthFaq from "../components/HealthFaq/page";
 
 export default function Home() {
@@ -22,7 +22,7 @@ export default function Home() {
       <Team />
       <Testimonials />
       <AppointmentSteps />
-      <Insights />
+      {/* <Insights /> */}
       <HealthFaq />
     </main>
   );
