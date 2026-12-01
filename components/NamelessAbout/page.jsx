@@ -1,5 +1,5 @@
 import Image from "next/image";
-import namelessImage from "../../public/images/nameless/nameless-banner.png";
+import namelessImage from "../../public/images/nameless/left-side.webp";
 import styles from "./nameless-about.module.css";
 
 export default function NamelessAbout() {
