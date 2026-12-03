@@ -35,6 +35,9 @@
 .details a:hover { text-decoration: underline; }
 .details svg { flex-shrink: 0; width: 14px; height: 14px; margin-top: 3px; }
 
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.download { gap: 8px; }
+
 .contact {
   display: inline-flex;
   align-items: center;
@@ -54,4 +57,8 @@
 @media (max-width: 767.98px) {
   .section { padding-block: 48px; }
   .container { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+}
+
+@media (max-width: 479.98px) {
+  .actions .contact { width: 100%; box-sizing: border-box; }
 }
